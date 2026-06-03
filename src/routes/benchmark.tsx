@@ -25,7 +25,9 @@ function Benchmark() {
 							<tr>
 								<th>Tool</th>
 								<th>Dev ready median</th>
+								<th>Dev ready mean</th>
 								<th>Build median</th>
+								<th>Build mean</th>
 								<th>Trials</th>
 							</tr>
 						</thead>
@@ -34,7 +36,9 @@ function Benchmark() {
 								<tr key={row.tool}>
 									<td>{row.tool}</td>
 									<td>{row.devReadyMedianMs} ms</td>
+									<td>{row.devReadyMeanMs} ms</td>
 									<td>{row.buildMedianMs} ms</td>
+									<td>{row.buildMeanMs} ms</td>
 									<td>{row.trials}</td>
 								</tr>
 							))}
@@ -42,6 +46,16 @@ function Benchmark() {
 					</table>
 				</div>
 				<p className="muted">{benchmarkResults.note}</p>
+				<div className="samples-grid">
+					{benchmarkResults.rows.map((row) => (
+						<article className="update-card" key={`${row.tool}-samples`}>
+							<span>{row.tool}</span>
+							<strong>Raw samples</strong>
+							<p>Dev ready: {row.devReadySamplesMs.join(", ")} ms</p>
+							<p>Build: {row.buildSamplesMs.join(", ")} ms</p>
+						</article>
+					))}
+				</div>
 			</section>
 		</main>
 	);

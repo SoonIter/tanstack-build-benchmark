@@ -19,30 +19,45 @@ differences.
 
 ## Current benchmark
 
-Generated on 2026-06-03 with `pnpm bench`.
+<!-- benchmark:start -->
+Generated on 2026-06-03T08:41:49.721Z with `pnpm bench`.
+
+This is a local warm-cache benchmark. It uses 3 warmup rounds,
+9 measured trials, alternating tool order, local CLI binaries,
+and an SSR HTTP readiness check.
+It is intended to be reproducible for this repository, not to be read as an
+official TanStack or Rsbuild performance claim.
 
 Environment:
 
 - Node: v26.0.0
+- Package manager: pnpm 8.15.4
 - OS: darwin 23.6.0
 - CPU: Apple M1 Pro, 10 logical cores
-- Trials per metric: 3
-- Package/tool caches retained, `dist` removed before each production build
+- Vite: 8.0.16
+- Rsbuild: 2.0.10
+- TanStack Start: 1.168.19
 
-| Tool | Dev ready median | Build median | Dev ready trials | Build trials |
-| --- | ---: | ---: | --- | --- |
-| Vite | 3956 ms | 5209 ms | 4485, 3956, 2173 | 9145, 4368, 5209 |
-| Rsbuild | 1955 ms | 2796 ms | 1943, 1955, 2405 | 2628, 2859, 2796 |
+| Tool | Dev ready median | Dev ready mean | Dev ready stddev | Build median | Build mean | Build stddev |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vite | 2003 ms | 1981 ms | 221 ms | 1964 ms | 2020 ms | 374 ms |
+| Rsbuild | 2117 ms | 2342 ms | 392 ms | 2200 ms | 2218 ms | 311 ms |
 
-Metric definitions:
+Raw measured samples:
 
-- Dev ready: wall-clock time from spawning `pnpm exec <tool> dev` until `/`
-  returns HTTP 200.
-- Build: wall-clock time for `pnpm exec <tool> build`.
+| Tool | Dev ready samples | Build samples |
+| --- | --- | --- |
+| Vite | 1721, 2077, 1780, 2003, 2113, 1720, 2166, 2362, 1884 | 1964, 2188, 2166, 1740, 1685, 1709, 1666, 2786, 2273 |
+| Rsbuild | 2076, 2076, 2004, 2579, 3132, 2648, 2117, 1979, 2468 | 2745, 2628, 2262, 2200, 2074, 2093, 2251, 1967, 1743 |
 
-The benchmark also writes the same result to `BENCHMARK.md` and updates
-`src/lib/benchmark-results.ts`, which feeds the `/benchmark` route.
+Interpretation:
 
+- Build: Rsbuild median time is 12.0% higher than Vite in this local run.
+- Dev ready: medians are within 5.7%, so this local run should be treated as roughly tied.
+
+Full run details are in [BENCHMARK.md](./BENCHMARK.md) and
+[benchmark-results.json](./benchmark-results.json).
+<!-- benchmark:end -->
 ## Reproduce
 
 ```bash
@@ -53,7 +68,7 @@ pnpm bench
 Optional:
 
 ```bash
-BENCH_TRIALS=5 pnpm bench
+BENCH_WARMUPS=3 BENCH_TRIALS=9 pnpm bench
 pnpm build:vite
 pnpm build:rsbuild
 pnpm dev:vite
