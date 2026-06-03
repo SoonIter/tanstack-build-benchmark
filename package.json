@@ -1,0 +1,39 @@
+{
+  "name": "tanstack-build-benchmark",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "pnpm dev:rsbuild",
+    "dev:vite": "vite dev --host 127.0.0.1 --port 3000",
+    "dev:rsbuild": "rsbuild dev --host 127.0.0.1 --port 3001",
+    "build": "pnpm build:rsbuild",
+    "build:vite": "vite build",
+    "build:rsbuild": "rsbuild build",
+    "preview:vite": "vite preview --host 127.0.0.1 --port 4173",
+    "preview:rsbuild": "rsbuild preview --host 127.0.0.1 --port 4174",
+    "bench": "node scripts/bench.mjs",
+    "format": "biome format",
+    "lint": "biome lint",
+    "check": "biome check"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "^1.170.11",
+    "@tanstack/react-start": "^1.168.19",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.14",
+    "@rsbuild/core": "^2.0.10",
+    "@rsbuild/plugin-react": "^2.0.1",
+    "@types/node": "^25.6.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.14"
+  }
+}
